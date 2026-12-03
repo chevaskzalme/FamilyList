@@ -352,7 +352,9 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 // ---------------- ГЛАВНЫЙ ЭКРАН ----------------
-
+int calculateTotalPages(int totalLists, int pageSize) {
+  return totalLists == 0 ? 1 : (totalLists / pageSize).ceil();
+}
 class HomePage extends StatefulWidget {
   final String token;
   final String username;
@@ -378,8 +380,7 @@ class _HomePageState extends State<HomePage> {
   final int pageSize = 10;
   int totalLists = 0;
 
-  int get totalPages =>
-      totalLists == 0 ? 1 : (totalLists / pageSize).ceil();
+  int get totalPages => calculateTotalPages(totalLists, pageSize);
 
   @override
   void initState() {
